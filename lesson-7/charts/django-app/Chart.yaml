@@ -1,0 +1,6 @@
+apiVersion: v2
+name: django-app
+description: Django, PostgreSQL and CPU-based pod scaling for the course lab.
+type: application
+version: 0.1.0
+appVersion: hw7

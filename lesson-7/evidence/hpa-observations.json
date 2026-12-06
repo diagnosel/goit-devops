@@ -1,0 +1,679 @@
+{
+  "initial": {
+    "summary": {
+      "concurrency": 20,
+      "traffic": {
+        "duration_seconds": 180,
+        "concurrency": 20,
+        "ok": 5119,
+        "errors": 22,
+        "bytes": 368568
+      },
+      "max_cpu_percent": 90,
+      "max_available": 4,
+      "final": {
+        "time": "2026-12-06T21:20:19.709907+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 2,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:19:58Z"
+      },
+      "scaled_up": true,
+      "scaled_down_to_two": true
+    },
+    "samples": [
+      {
+        "time": "2026-12-06T21:11:41.173093+00:00",
+        "phase": "baseline",
+        "cpu_percent": 2,
+        "hpa_current": 2,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:09:57Z"
+      },
+      {
+        "time": "2026-12-06T21:11:42.295074+00:00",
+        "phase": "load",
+        "cpu_percent": 2,
+        "hpa_current": 2,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:09:57Z"
+      },
+      {
+        "time": "2026-12-06T21:11:58.286657+00:00",
+        "phase": "load",
+        "cpu_percent": 26,
+        "hpa_current": 2,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:09:57Z"
+      },
+      {
+        "time": "2026-12-06T21:12:14.661204+00:00",
+        "phase": "load",
+        "cpu_percent": 89,
+        "hpa_current": 2,
+        "hpa_desired": 3,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:12:12Z"
+      },
+      {
+        "time": "2026-12-06T21:12:31.206045+00:00",
+        "phase": "load",
+        "cpu_percent": 80,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:12:12Z"
+      },
+      {
+        "time": "2026-12-06T21:12:47.862398+00:00",
+        "phase": "load",
+        "cpu_percent": 59,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:12:12Z"
+      },
+      {
+        "time": "2026-12-06T21:13:04.048712+00:00",
+        "phase": "load",
+        "cpu_percent": 23,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:12:12Z"
+      },
+      {
+        "time": "2026-12-06T21:13:20.208661+00:00",
+        "phase": "load",
+        "cpu_percent": 41,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:12:12Z"
+      },
+      {
+        "time": "2026-12-06T21:13:36.430571+00:00",
+        "phase": "load",
+        "cpu_percent": 69,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:12:12Z"
+      },
+      {
+        "time": "2026-12-06T21:13:52.961420+00:00",
+        "phase": "load",
+        "cpu_percent": 66,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:12:12Z"
+      },
+      {
+        "time": "2026-12-06T21:14:09.034881+00:00",
+        "phase": "load",
+        "cpu_percent": 28,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:12:12Z"
+      },
+      {
+        "time": "2026-12-06T21:14:25.158283+00:00",
+        "phase": "load",
+        "cpu_percent": 53,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:12:12Z"
+      },
+      {
+        "time": "2026-12-06T21:14:41.124278+00:00",
+        "phase": "load",
+        "cpu_percent": 90,
+        "hpa_current": 3,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:14:57.163341+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 70,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:15:13.059584+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 71,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:15:29.260758+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:15:45.215866+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:16:01.474010+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:16:17.716287+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:16:33.758455+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:16:49.913257+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:17:05.916370+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:17:21.903079+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:17:37.866653+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:17:53.982793+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:18:10.013494+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:18:26.024828+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:18:41.955469+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:18:58.440074+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:19:14.983601+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:19:31.020570+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:19:46.951752+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 4,
+        "hpa_desired": 4,
+        "available": 4,
+        "last_scale_time": "2026-12-06T21:14:27Z"
+      },
+      {
+        "time": "2026-12-06T21:20:03.552184+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 4,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:19:58Z"
+      },
+      {
+        "time": "2026-12-06T21:20:19.709907+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 2,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:19:58Z"
+      }
+    ]
+  },
+  "retest": {
+    "summary": {
+      "concurrency": 20,
+      "traffic": {
+        "duration_seconds": 120,
+        "concurrency": 20,
+        "ok": 3500,
+        "errors": 0,
+        "bytes": 252000,
+        "error_types": {},
+        "error_samples": []
+      },
+      "max_cpu_percent": 90,
+      "max_available": 3,
+      "final": {
+        "time": "2026-12-06T21:33:11.754775+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 2,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:32:42Z"
+      },
+      "scaled_up": true,
+      "scaled_down_to_two": true
+    },
+    "samples": [
+      {
+        "time": "2026-12-06T21:24:17.688786+00:00",
+        "phase": "baseline",
+        "cpu_percent": 1,
+        "hpa_current": 2,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:19:58Z"
+      },
+      {
+        "time": "2026-12-06T21:24:18.970013+00:00",
+        "phase": "load",
+        "cpu_percent": 1,
+        "hpa_current": 2,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:19:58Z"
+      },
+      {
+        "time": "2026-12-06T21:24:35.157348+00:00",
+        "phase": "load",
+        "cpu_percent": 2,
+        "hpa_current": 2,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:19:58Z"
+      },
+      {
+        "time": "2026-12-06T21:24:51.365023+00:00",
+        "phase": "load",
+        "cpu_percent": 70,
+        "hpa_current": 2,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:19:58Z"
+      },
+      {
+        "time": "2026-12-06T21:25:07.352313+00:00",
+        "phase": "load",
+        "cpu_percent": 81,
+        "hpa_current": 2,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:25:23.366127+00:00",
+        "phase": "load",
+        "cpu_percent": 90,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:25:39.535134+00:00",
+        "phase": "load",
+        "cpu_percent": 41,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:25:55.482838+00:00",
+        "phase": "load",
+        "cpu_percent": 32,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:26:11.613515+00:00",
+        "phase": "load",
+        "cpu_percent": 67,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:26:27.885512+00:00",
+        "phase": "load",
+        "cpu_percent": 75,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:26:44.000703+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 66,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:27:00.524256+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:27:16.613318+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:27:32.795310+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:27:48.963357+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:28:05.003878+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:28:21.148252+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:28:37.191192+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:28:53.592882+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:29:09.863335+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:29:26.062955+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:29:42.545874+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:29:58.605760+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:30:14.572077+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:30:30.579667+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:30:46.579248+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:31:02.586650+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:31:18.543028+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:31:34.584593+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:31:50.708883+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:32:07.090800+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:32:23.513592+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:32:39.560453+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 3,
+        "hpa_desired": 3,
+        "available": 3,
+        "last_scale_time": "2026-12-06T21:24:59Z"
+      },
+      {
+        "time": "2026-12-06T21:32:55.732023+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 1,
+        "hpa_current": 3,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:32:42Z"
+      },
+      {
+        "time": "2026-12-06T21:33:11.754775+00:00",
+        "phase": "cooldown",
+        "cpu_percent": 2,
+        "hpa_current": 2,
+        "hpa_desired": 2,
+        "available": 2,
+        "last_scale_time": "2026-12-06T21:32:42Z"
+      }
+    ]
+  }
+}

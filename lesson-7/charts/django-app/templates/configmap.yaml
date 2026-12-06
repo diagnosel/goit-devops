@@ -1,0 +1,24 @@
+{{- if or (hasKey .Values.config "POSTGRES_PASSWORD") (hasKey .Values.config "DJANGO_SECRET_KEY") -}}
+{{- fail "Keep POSTGRES_PASSWORD and DJANGO_SECRET_KEY in the existing Secret, not ConfigMap." -}}
+{{- end -}}
+{{- $config := deepCopy .Values.config -}}
+{{- if .Values.database.enabled -}}
+{{- $_ := set $config "POSTGRES_HOST" (printf "%s-db" (include "django-app.fullname" .)) -}}
+{{- $_ := set $config "POSTGRES_PORT" "5432" -}}
+{{- end -}}
+{{- $hosts := get $config "DJANGO_ALLOWED_HOSTS" | default "localhost" -}}
+{{- if not (has "localhost" (splitList "," $hosts)) -}}
+{{- $hosts = printf "%s,localhost" $hosts -}}
+{{- end -}}
+{{- $_ := set $config "DJANGO_ALLOWED_HOSTS" $hosts -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "django-app.fullname" . }}-config
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "django-app.labels" . | nindent 4 }}
+data:
+  {{- range $key, $value := $config }}
+  {{ $key }}: {{ $value | toString | quote }}
+  {{- end }}
