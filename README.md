@@ -1,5 +1,7 @@
 # GoIT DevOps homework
 
-This branch contains [HW7: Helm and Amazon EKS](lesson-7/README.md).
+This checkout contains [HW8-9: Jenkins and Argo CD](lesson-8-9/README.md), based on [HW7: Helm and Amazon EKS](lesson-7/README.md).
 
-The project passed local checks and live AWS application checks. Public HTTP, PostgreSQL, ConfigMap use and real HPA scaling were verified. The repeat load completed 3,500 valid requests with no failures. See the [verification record and measured HPA chart](lesson-7/evidence/aws-verification.md) for both load runs and known limits. All 39 managed AWS objects and the recorded lab child resources were removed. Independent AWS checks passed at 21:52 UTC. LMS submission needs separate approval.
+HW8-9 has a local implementation only. See its README for setup, checks, the CI/CD diagram and remaining runtime work. No AWS deployment, GitHub publication or LMS submission was performed for HW8-9.
+
+The original HW7 files and their historical verification record are kept under `lesson-7`. They are not runtime evidence for HW8-9.

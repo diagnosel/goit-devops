@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-13",
+  "region": "eu-north-1",
+  "currency": "USD",
+  "status": "proposed, not approved",
+  "hours": 4,
+  "cleanup_start_after_hours": 3,
+  "hourly_usd": "0.3808744444444444444444444445",
+  "baseline_four_hours_usd": "1.523497777777777777777777778",
+  "allowances_usd": "1.098911111111111111111111111",
+  "modeled_total_usd": "2.622408888888888888888888889",
+  "contingency_usd": "0.75",
+  "buffered_total_usd": "3.372408888888888888888888889",
+  "proposed_budget_before_tax_usd": "4.00",
+  "rate_lines": [
+    {
+      "name": "EKS standard",
+      "usd_per_hour": "0.1000000000"
+    },
+    {
+      "name": "Two EC2 workers",
+      "usd_per_hour": "0.1815400000"
+    },
+    {
+      "name": "Zonal NAT gateway",
+      "usd_per_hour": "0.0460000000"
+    },
+    {
+      "name": "Classic load balancer",
+      "usd_per_hour": "0.0266000000"
+    },
+    {
+      "name": "Four public IPv4 addresses",
+      "usd_per_hour": "0.0200000000"
+    },
+    {
+      "name": "40 GB worker disks, gp2 estimate",
+      "usd_per_hour": "0.005805555555555555555555555556"
+    },
+    {
+      "name": "8 GB Jenkins gp3 disk",
+      "usd_per_hour": "0.0009288888888888888888888888889"
+    }
+  ],
+  "allowance_lines": [
+    {
+      "name": "NAT processing, 10 GB",
+      "usd": "0.4600000000"
+    },
+    {
+      "name": "LB processing, 2 GB",
+      "usd": "0.0152000000"
+    },
+    {
+      "name": "Cross-AZ and internet transfer allowance",
+      "usd": "0.50"
+    },
+    {
+      "name": "S3 and DynamoDB allowance",
+      "usd": "0.05"
+    },
+    {
+      "name": "ECR storage, 2 GB for 4 hours",
+      "usd": "0.001111111111111111111111111111"
+    },
+    {
+      "name": "One extra NAT and LB billing-hour allowance",
+      "usd": "0.0726000000"
+    }
+  ],
+  "account_checked": false,
+  "credits_deducted": false,
+  "tax_included": false,
+  "assumptions": {
+    "month_hours": 720,
+    "workers": 2,
+    "worker_instance_type": "c7i-flex.large",
+    "worker_disk_gb_each": 20,
+    "worker_disk_type": "not pinned; gp2 used as higher cost estimate",
+    "jenkins_disk_gb": 8,
+    "public_ipv4_addresses": 4,
+    "nat_gb": 10,
+    "classic_lb_gb": 2,
+    "ecr_gb": 2
+  }
+}

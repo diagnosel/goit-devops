@@ -1,0 +1,2 @@
+bucket              = "diagnosel-lesson-8-9-state-replace-with-unique-suffix"
+allowed_account_ids = ["000000000000"]

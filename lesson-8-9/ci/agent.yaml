@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: Pod
+spec:
+  serviceAccountName: jenkins-agent
+  nodeSelector:
+    kubernetes.io/arch: amd64
+  containers:
+    - name: git
+      image: alpine/git:2.49.1
+      command: [cat]
+      tty: true
+      resources:
+        requests: {cpu: 50m, memory: 64Mi}
+        limits: {memory: 128Mi}
+    - name: python
+      image: python:3.12-alpine
+      command: [cat]
+      tty: true
+      resources:
+        requests: {cpu: 50m, memory: 64Mi}
+        limits: {memory: 256Mi}
+    - name: aws
+      image: public.ecr.aws/aws-cli/aws-cli:2.27.49
+      command: [cat]
+      tty: true
+      env:
+        - name: AWS_EC2_METADATA_DISABLED
+          value: "true"
+      volumeMounts:
+        - name: registry-auth
+          mountPath: /registry-auth
+      resources:
+        requests: {cpu: 50m, memory: 128Mi}
+        limits: {memory: 256Mi}
+    - name: kaniko
+      # Course build tool. Review this archived upstream image before cloud use.
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug
+      command: [/busybox/cat]
+      tty: true
+      env:
+        - name: AWS_EC2_METADATA_DISABLED
+          value: "true"
+      volumeMounts:
+        - name: registry-auth
+          mountPath: /kaniko/.docker
+          readOnly: true
+      resources:
+        requests: {cpu: 250m, memory: 512Mi}
+        limits: {cpu: "1", memory: 1Gi}
+  volumes:
+    - name: registry-auth
+      emptyDir:
+        medium: Memory

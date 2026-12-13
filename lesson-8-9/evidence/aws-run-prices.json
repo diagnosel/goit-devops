@@ -1,0 +1,276 @@
+{
+  "checked_date": "2026-12-13",
+  "region": "eu-north-1",
+  "currency": "USD",
+  "account_checked": false,
+  "public_rates": {
+    "AmazonEC2": [
+      {
+        "name": "c7i_flex_large",
+        "sku": "3CSQPDBUPCZWNZ6M",
+        "usd": "0.0907700000",
+        "unit": "Hrs",
+        "description": "$0.09077 per On Demand Linux c7i-flex.large Instance Hour",
+        "usage_type": "EUN1-BoxUsage:c7i-flex.large",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261211174825/eu-north-1/index.csv"
+      },
+      {
+        "name": "ebs_gp2",
+        "sku": "7CTB69P5Y6AD2R84",
+        "usd": "0.1045000000",
+        "unit": "GB-Mo",
+        "description": "$0.1045 per GB-month of General Purpose SSD (gp2) provisioned storage - EU (Stockholm)",
+        "usage_type": "EUN1-EBS:VolumeUsage.gp2",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261211174825/eu-north-1/index.csv"
+      },
+      {
+        "name": "nat_hour",
+        "sku": "BYQ4CZQVRHZ225T7",
+        "usd": "0.0460000000",
+        "unit": "Hrs",
+        "description": "$0.046 per NAT Gateway Hour",
+        "usage_type": "EUN1-NatGateway-Hours",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261211174825/eu-north-1/index.csv"
+      },
+      {
+        "name": "nat_gb",
+        "sku": "GRRDFYMQ5CUU37H4",
+        "usd": "0.0460000000",
+        "unit": "GB",
+        "description": "$0.046 per GB Data Processed by NAT Gateways",
+        "usage_type": "EUN1-NatGateway-Bytes",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261211174825/eu-north-1/index.csv"
+      },
+      {
+        "name": "ebs_gp3",
+        "sku": "H33YTQG3Y9XKNSF3",
+        "usd": "0.0836000000",
+        "unit": "GB-Mo",
+        "description": "$0.0836 per GB-month of General Purpose (gp3) provisioned storage - EU (Stockholm)",
+        "usage_type": "EUN1-EBS:VolumeUsage.gp3",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261211174825/eu-north-1/index.csv"
+      }
+    ],
+    "AmazonEKS": [
+      {
+        "name": "eks_standard",
+        "sku": "WQ9KHG4EAH8T7T5B",
+        "usd": "0.1000000000",
+        "unit": "Hours",
+        "description": "Amazon EKS cluster usage in EU (Stockholm)",
+        "begin": "0",
+        "end": "Inf",
+        "usage_type": "EUN1-AmazonEKS-Hours:perCluster",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEKS/20261211011302/eu-north-1/index.json"
+      }
+    ],
+    "AmazonVPC": [
+      {
+        "name": "public_ipv4_hour",
+        "sku": "H24SU884XW7MB5WC",
+        "usd": "0.0050000000",
+        "unit": "Hrs",
+        "description": "$0.005 per In-use public IPv4 address per hour",
+        "begin": "0",
+        "end": "Inf",
+        "usage_type": "EUN1-PublicIPv4:InUseAddress",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/20261210175546/eu-north-1/index.json"
+      }
+    ],
+    "AWSELB": [
+      {
+        "name": "classic_lb_gb",
+        "sku": "D2WF34MAU7FXA26A",
+        "usd": "0.0076000000",
+        "unit": "GB",
+        "description": "$0.0076 per GB Data Processed by the LoadBalancer",
+        "begin": "0",
+        "end": "Inf",
+        "usage_type": "EUN1-DataProcessing-Bytes",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/20261210175411/eu-north-1/index.json"
+      },
+      {
+        "name": "classic_lb_hour",
+        "sku": "NTYKGMQWRKG63EF6",
+        "usd": "0.0266000000",
+        "unit": "Hrs",
+        "description": "$0.0266 per LoadBalancer-hour (or partial hour)",
+        "begin": "0",
+        "end": "Inf",
+        "usage_type": "EUN1-LoadBalancerUsage",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/20261210175411/eu-north-1/index.json"
+      }
+    ],
+    "AmazonECR": [
+      {
+        "name": "ecr_storage",
+        "sku": "YZ2F5ZZ8QJ8MVBSF",
+        "usd": "0.1000000000",
+        "unit": "GB-Mo",
+        "description": "USD 0.1 per GB-Mo for TimedStorage-ByteHrs in EU (Stockholm)",
+        "begin": "0",
+        "end": "Inf",
+        "usage_type": "EUN1-TimedStorage-ByteHrs",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECR/20261210175457/eu-north-1/index.json"
+      }
+    ],
+    "AmazonS3": [
+      {
+        "name": "EUN1-Requests-Tier2",
+        "sku": "78XM3R8BT46YZKTU",
+        "usd": "0.0000004000",
+        "unit": "Requests",
+        "description": "$0.004 per 10,000 GET and all other requests",
+        "begin": "0",
+        "end": "Inf",
+        "usage_type": "EUN1-Requests-Tier2",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210175531/eu-north-1/index.json"
+      },
+      {
+        "name": "EUN1-Annotation-TimedStorage-ByteHrs",
+        "sku": "X6WSD6UWRYPJ79BB",
+        "usd": "0.0230000000",
+        "unit": "GB-Mo",
+        "description": "$0.023 per GB-Mo of Storage in Annotations ",
+        "begin": "0",
+        "end": "Inf",
+        "usage_type": "EUN1-Annotation-TimedStorage-ByteHrs",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210175531/eu-north-1/index.json"
+      },
+      {
+        "name": "EUN1-TimedStorage-ByteHrs",
+        "sku": "W3FCBWN4J47P9GU4",
+        "usd": "0.0230000000",
+        "unit": "GB-Mo",
+        "description": "$0.023 per GB - first 50 TB / month of storage used",
+        "begin": "0",
+        "end": "51200",
+        "usage_type": "EUN1-TimedStorage-ByteHrs",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210175531/eu-north-1/index.json"
+      },
+      {
+        "name": "EUN1-TimedStorage-ByteHrs",
+        "sku": "W3FCBWN4J47P9GU4",
+        "usd": "0.0220000000",
+        "unit": "GB-Mo",
+        "description": "$0.022 per GB - next 450 TB / month of storage used",
+        "begin": "51200",
+        "end": "512000",
+        "usage_type": "EUN1-TimedStorage-ByteHrs",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210175531/eu-north-1/index.json"
+      },
+      {
+        "name": "EUN1-TimedStorage-ByteHrs",
+        "sku": "W3FCBWN4J47P9GU4",
+        "usd": "0.0210000000",
+        "unit": "GB-Mo",
+        "description": "$0.021 per GB - storage used / month over 500 TB",
+        "begin": "512000",
+        "end": "Inf",
+        "usage_type": "EUN1-TimedStorage-ByteHrs",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210175531/eu-north-1/index.json"
+      },
+      {
+        "name": "EUN1-Requests-Annotation-Tier1",
+        "sku": "B9Q7J9MAA4NWTFUD",
+        "usd": "0.0000050000",
+        "unit": "Requests",
+        "description": "$0.005 per 1,000 Tier1 Annotation Requests",
+        "begin": "0",
+        "end": "Inf",
+        "usage_type": "EUN1-Requests-Annotation-Tier1",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210175531/eu-north-1/index.json"
+      },
+      {
+        "name": "EUN1-Requests-Annotation-Tier2",
+        "sku": "ZSWWXN2P62FCM74D",
+        "usd": "0.0000004000",
+        "unit": "Requests",
+        "description": "$0.0004 per 1,000 Tier2 Annotation Requests",
+        "begin": "0",
+        "end": "Inf",
+        "usage_type": "EUN1-Requests-Annotation-Tier2",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210175531/eu-north-1/index.json"
+      },
+      {
+        "name": "EUN1-Requests-Tier1",
+        "sku": "GRMX7KKGXZWXWYA7",
+        "usd": "0.0000050000",
+        "unit": "Requests",
+        "description": "$0.005 per 1,000 PUT, COPY, POST, or LIST requests",
+        "begin": "0",
+        "end": "Inf",
+        "usage_type": "EUN1-Requests-Tier1",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210175531/eu-north-1/index.json"
+      }
+    ],
+    "AmazonDynamoDB": [
+      {
+        "name": "EUN1-ReadRequestUnits",
+        "sku": "U3XUEPVEBM989J89",
+        "usd": "0.0000001345",
+        "unit": "ReadRequestUnits",
+        "description": "$0.1345 per million read request units (EU (Stockholm))",
+        "begin": "0",
+        "end": "Inf",
+        "usage_type": "EUN1-ReadRequestUnits",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/20261210175451/eu-north-1/index.json"
+      },
+      {
+        "name": "EUN1-ReadCapacityUnit-Hrs",
+        "sku": "7WCP6CTZ5MJQK3U9",
+        "usd": "0.0000000000",
+        "unit": "ReadCapacityUnit-Hrs",
+        "description": "USD 0.0 per ReadCapacityUnit-Hrs for ReadCapacityUnit-HrsCommittedThroughput in EU (Stockholm)",
+        "begin": "0",
+        "end": "18600",
+        "usage_type": "EUN1-ReadCapacityUnit-Hrs",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/20261210175451/eu-north-1/index.json"
+      },
+      {
+        "name": "EUN1-ReadCapacityUnit-Hrs",
+        "sku": "7WCP6CTZ5MJQK3U9",
+        "usd": "0.0001400000",
+        "unit": "ReadCapacityUnit-Hrs",
+        "description": "USD 0.00014 per ReadCapacityUnit-Hrs for ReadCapacityUnit-HrsCommittedThroughput in EU (Stockholm)",
+        "begin": "18600",
+        "end": "Inf",
+        "usage_type": "EUN1-ReadCapacityUnit-Hrs",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/20261210175451/eu-north-1/index.json"
+      },
+      {
+        "name": "EUN1-WriteRequestUnits",
+        "sku": "7VPREYYAVVNTF6HA",
+        "usd": "0.0000006700",
+        "unit": "WriteRequestUnits",
+        "description": "$0.67 per million write request units (EU (Stockholm))",
+        "begin": "0",
+        "end": "Inf",
+        "usage_type": "EUN1-WriteRequestUnits",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/20261210175451/eu-north-1/index.json"
+      },
+      {
+        "name": "EUN1-WriteCapacityUnit-Hrs",
+        "sku": "8XWHVEF7W87SRCH8",
+        "usd": "0.0000000000",
+        "unit": "WriteCapacityUnit-Hrs",
+        "description": "USD 0.0 per WriteCapacityUnit-Hrs for WriteCapacityUnit-HrsCommittedThroughput in EU (Stockholm)",
+        "begin": "0",
+        "end": "18600",
+        "usage_type": "EUN1-WriteCapacityUnit-Hrs",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/20261210175451/eu-north-1/index.json"
+      },
+      {
+        "name": "EUN1-WriteCapacityUnit-Hrs",
+        "sku": "8XWHVEF7W87SRCH8",
+        "usd": "0.0006980000",
+        "unit": "WriteCapacityUnit-Hrs",
+        "description": "USD 0.000698 per WriteCapacityUnit-Hrs for WriteCapacityUnit-HrsCommittedThroughput in EU (Stockholm)",
+        "begin": "18600",
+        "end": "Inf",
+        "usage_type": "EUN1-WriteCapacityUnit-Hrs",
+        "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/20261210175451/eu-north-1/index.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+repository:
+  url: ""
+application:
+  name: django
+  namespace: django
+  path: charts/django-app

@@ -1,0 +1,88 @@
+pipeline {
+    agent {
+        kubernetes {
+            cloud 'kubernetes'
+            defaultContainer 'git'
+            yamlFile 'lesson-8-9/ci/agent.yaml'
+        }
+    }
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 30, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+    }
+    triggers { pollSCM('H/5 * * * *') }
+    environment {
+        AWS_DEFAULT_REGION = 'eu-north-1'
+        GIT_TERMINAL_PROMPT = '0'
+    }
+    stages {
+        stage('Check inputs') {
+            steps {
+                script {
+                    if (!(env.ECR_REPOSITORY ==~ /[0-9]{12}\.dkr\.ecr\.eu-north-1\.amazonaws\.com\/lesson-8-9-django/)) {
+                        error('Set ECR_REPOSITORY to the course Terraform output.')
+                    }
+                    if (!(env.GITOPS_REPO_URL ==~ /https:\/\/github\.com\/diagnosel\/[A-Za-z0-9_.-]+\.git/) || env.GITOPS_REPO_URL.toLowerCase() == 'https://github.com/diagnosel/goit-devops.git') {
+                        error('Set a separate public GitOps repository owned by diagnosel.')
+                    }
+                    env.IMAGE_TAG = "${env.BUILD_NUMBER}-${env.GIT_COMMIT.take(12)}"
+                }
+            }
+        }
+        stage('ECR authentication') {
+            steps {
+                container('aws') {
+                    sh '''
+                        set -eu
+                        set +x
+                        umask 077
+                        password=$(aws ecr get-login-password --region "$AWS_DEFAULT_REGION")
+                        auth=$(printf 'AWS:%s' "$password" | base64 | tr -d '\\n')
+                        registry=${ECR_REPOSITORY%%/*}
+                        printf '{"auths":{"%s":{"auth":"%s"}}}' "$registry" "$auth" > /registry-auth/config.json
+                        unset password auth
+                    '''
+                }
+            }
+        }
+        stage('Build and push') {
+            steps {
+                container('kaniko') {
+                    sh '''
+                        /kaniko/executor \
+                          --context "$WORKSPACE/lesson-8-9/app" \
+                          --dockerfile "$WORKSPACE/lesson-8-9/app/Dockerfile" \
+                          --destination "$ECR_REPOSITORY:$IMAGE_TAG" \
+                          --cache=false
+                    '''
+                }
+            }
+        }
+        stage('Update Helm values') {
+            steps {
+                container('git') {
+                    sh 'git clone --branch main --depth 1 -- "$GITOPS_REPO_URL" gitops'
+                }
+                container('python') {
+                    sh '''
+                        python3 -m pip install --no-cache-dir -r lesson-8-9/ci/requirements.txt
+                        python3 lesson-8-9/ci/update_image.py gitops/charts/django-app/values.yaml "$ECR_REPOSITORY" "$IMAGE_TAG"
+                    '''
+                }
+                container('git') {
+                    withCredentials([usernamePassword(credentialsId: 'gitops-writer', usernameVariable: 'GITOPS_USER', passwordVariable: 'GITOPS_TOKEN')]) {
+                        sh 'sh lesson-8-9/ci/push_values.sh'
+                    }
+                }
+            }
+        }
+    }
+    post {
+        always {
+            container('aws') {
+                sh 'rm -f /registry-auth/config.json'
+            }
+        }
+    }
+}

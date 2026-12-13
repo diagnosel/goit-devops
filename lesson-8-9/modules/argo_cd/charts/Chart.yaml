@@ -1,0 +1,5 @@
+apiVersion: v2
+name: course-applications
+description: Argo CD project and Django application for the course lab.
+type: application
+version: 0.1.0
