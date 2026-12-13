@@ -4,9 +4,9 @@ Prepared on 13 December 2026 for the [GoIT homework](https://www.edu.goit.global
 
 Goal: prove two complete Jenkins-to-Argo CD deployments, save safe evidence and remove the lab resources in the same session.
 
-**Approved scope: credits only, USD 4 before tax, one run, at most 4 hours including cleanup. No Paid plan or card charges. Start cleanup by T+3 hours. Not started.** T0 is the first billable resource creation. Set the real start time and deadlines in UTC and Kyiv time (`Europe/Kiev`) immediately before the run.
+**Completed approved scope: credits only, USD 4 before tax, one run, at most 4 hours including cleanup. No Paid plan or card charges.** The run started at 13:47 Kyiv time and cleanup was independently verified at 14:56 on 13 December 2026. Total time: 69.17 minutes. See [runtime and cleanup evidence](evidence/aws-verification.md). A future run needs new approval.
 
-The user approved this run and both GitHub publications on 13 December 2026. AWS CLI confirmed an active Free plan and available credits. The source branch and separate GitOps repository are published under `diagnosel`. A scoped Jenkins Git credential remains a prerequisite. Read-only Terraform plans were prepared. No AWS resource, alert, budget, IAM permission or automation was created. No Terraform apply or destroy was run. The private course note tracks current authentication and execution status.
+The user approved this run and both GitHub publications on 13 December 2026. AWS CLI confirmed an active Free plan and available credits before and after the run. Both complete deployments passed. All run-owned AWS resources were deleted. No alert, AWS Budget, automation or Paid plan change was made. The private course note keeps exact IDs, state backups and credit observations.
 
 ## Current scope
 
@@ -34,7 +34,7 @@ This is self-managed Argo CD installed through Helm. The plan does not use the s
 
 ## Budget
 
-Region: `eu-north-1`, Stockholm. Prices were refreshed from AWS public regional price lists on 13 December 2026. Amounts are USD before tax. Credits, free allowances and discounts are not subtracted. Current account credits and account-plan limits were not checked.
+Region: `eu-north-1`, Stockholm. Prices were refreshed from AWS public regional price lists on 13 December 2026. Amounts are USD before tax. Credits, free allowances and discounts are not subtracted. The active Free plan and available credits were checked separately through AWS CLI.
 
 | Item | Public unit rate | Model for 4 hours |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ The $4 is a spending target, not an automatic stop. AWS Budgets normally updates
 
 ## Cleanup order
 
-All steps below are future actions for the approved, disposable lab. Confirm the account, dedicated kubeconfig and private run manifest first. Never use account-wide delete commands or remove an unrelated namespace, volume, bucket, image or security group.
+These steps describe the cleanup used for the approved, disposable lab. Before any new run, confirm the account, dedicated kubeconfig and private run manifest. Never use account-wide delete commands or remove an unrelated namespace, volume, bucket, image or security group.
 
 1. Save safe evidence while Jenkins and Argo CD are reachable. Back up any lab data Aurika chose to keep. The PostgreSQL pod uses temporary storage; its data is disposable under the future run approval.
 2. Disable this lab's Jenkins job and polling. Wait for its active build to finish, or cancel only that lab build if the cleanup approval includes it. No image push may continue while ECR is being emptied.
@@ -173,4 +173,4 @@ A specific `NotFound` response is absence proof. `AccessDenied`, expired credent
 - [Budget formulas](evidence/aws-run-budget.json)
 - [Mocked infrastructure inventory](evidence/offline-resource-inventory.json)
 
-This planning evidence does not prove quotas, IAM permissions, an actual cloud plan, resource creation or final cleanup. The approved run must complete the preflight checks above before T0. Account-plan and credit observations are kept in the private course note.
+Planning data and mock checks are separate from the live [deployment and cleanup evidence](evidence/aws-verification.md). Any new run must repeat preflight before T0. Exact account-plan and credit observations stay in the private course note.

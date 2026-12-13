@@ -1,10 +1,10 @@
 # Homework 8-9: Jenkins and Argo CD
 
-Local implementation for [the GoIT assignment](https://www.edu.goit.global/uk/learn/28179789/32217374/39470477/homework).
+Implementation and verified AWS run for [the GoIT assignment](https://www.edu.goit.global/uk/learn/28179789/32217374/39470477/homework).
 
-Status: source and the separate [GitOps chart](https://github.com/diagnosel/goit-devops-gitops) are published. Local checks passed. No AWS resources, Jenkins job, ECR push or Argo CD deployment were run for this homework. No LMS submission was made.
+Status: two automatic Jenkins-to-Argo CD deployments passed. Both returned HTTP 200, passed PostgreSQL tests and completed their migration hooks. All run-owned AWS resources were removed. The source and separate [GitOps chart](https://github.com/diagnosel/goit-devops-gitops) are published. See [runtime and cleanup evidence](evidence/aws-verification.md). No LMS submission was made.
 
-The [AWS run and cleanup plan](aws-run-plan.md) uses a $4 budget before tax and a four-hour session including cleanup. The user approved a credits-only run and both GitHub publications on 13 December 2026. The AWS run has not started. CLI authentication and personal GitHub access are still required. The plan contains refreshed public prices, resource scope, two-deployment checks and cleanup proof.
+The approved [AWS run and cleanup plan](aws-run-plan.md) allowed $4 in credits and four hours including cleanup. The run took 69.17 minutes. The account stayed `FREE / ACTIVE`. The four-hour cost model with reserves was $3.37; final billing is delayed. Independent cleanup passed 47 checks. The temporary GitOps token was revoked by its owner.
 
 ## Flow
 
@@ -38,7 +38,7 @@ lesson-8-9/
   app/                      Django app and Dockerfile from HW7
   Jenkinsfile
   ci/                       Agent pod, image update and Git push helpers
-  gitops-repo/              Content for the separate future Git repository
+  gitops-repo/              Base content for the separate GitOps repository
     charts/django-app/
   tests/
 ```
@@ -54,6 +54,7 @@ Differences from the course example:
 - PostgreSQL and a migration Job support the existing Django app. The database is temporary and uses `emptyDir`. Losing its pod loses its data. Use this setup only for the course lab.
 - The configuration uses two x86 workers to leave room for Jenkins, Argo CD and build pods. A future cloud run needs a new cost plan. The HW7 budget does not cover it.
 - Jenkins URLs are passed through Terraform JCasC configuration. They are not build parameters. Scheduled builds use the same values as Argo CD.
+- The second live cycle changes the response to `Release 2`. This makes the automatic deployment visible through HTTP. Its matching Django test checks the new response.
 - The four top-level Jenkins plugins are pinned. Their dependencies use the latest compatible versions. Minimum dependency versions produced security warnings during the local plugin check.
 
 ## Versions
@@ -102,7 +103,7 @@ The update tests use real temporary YAML files. Git push tests use local bare re
 
 ## Future cloud setup, only after separate approval
 
-These commands describe a later run. They were not executed for this homework. First approve the account, region, resources, cost limit and cleanup plan. Confirm the `diagnosel` GitHub account before any repository write. Review all images and EKS add-on versions. Do not use work infrastructure.
+These commands describe the verified lab procedure. A new run needs its own approved account, region, resource scope, cost limit and cleanup plan. Confirm the `diagnosel` GitHub account before any repository write. Review images and EKS add-on versions. Do not use work infrastructure. The completed run used a private `credential_process` profile to share temporary AWS CLI login credentials with Terraform. See the [AWS CLI guide](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html).
 
 1. Publish the application branch as `lesson-8-9` after approval. Create a separate public repository owned by `diagnosel`, on `main`, containing only the contents of `gitops-repo`. Its chart path must be `charts/django-app`.
 2. Copy `terraform.tfvars.example` to ignored `terraform.tfvars`. Set the course account, permanent IAM administrator ARN, allowed public `/32` address and unique state bucket. The region is `eu-north-1`.
@@ -139,7 +140,7 @@ terraform -chdir=platform apply platform.tfplan
 
 The platform creates an encrypted gp3 StorageClass, Jenkins with an 8 GiB volume, Argo CD and the Application. Its state is local and ignored. Keep it private and back it up outside Git. Helm state can contain generated admin credentials.
 
-The initial GitOps values have an example account and a bootstrap image tag. Argo CD can show a failed rollout until Jenkins pushes the first real image and updates the values. Do not treat that initial state as a successful deployment.
+The base GitOps values have an example account and a bootstrap image tag. Argo CD can show a failed rollout until Jenkins pushes the first real image and updates the values. Initial migration retries can delay that first sync. Do not treat the initial state as a successful deployment. The separate repository now records the tested image tag. Its AWS repository and images were deleted during cleanup, so a new run must build new images.
 
 ## Jenkins job
 
@@ -158,6 +159,8 @@ Open `http://127.0.0.1:8080`. Retrieve the generated administrator password priv
 5. Check ECR for that exact tag. Check the GitOps `main` commit and both `image.repository` and `image.tag` in `charts/django-app/values.yaml`.
 
 AWS CLI gets short-lived credentials through EKS Pod Identity. It writes the ECR login to a memory-backed pod volume. Only the AWS CLI and Kaniko containers mount that volume. The pipeline removes the login after the run. Git credentials use an askpass helper and are never part of the Git URL.
+
+Keep `ci/git_askpass.sh` executable in Git with mode `100755`. Git calls the helper directly. Its path must not contain a `sh ` command prefix.
 
 If another writer changes `main`, push fails without force. Inspect the remote change and rerun the job from a fresh agent. An already pushed ECR image may remain after this failure. Do not move an immutable tag to another image.
 
@@ -179,9 +182,9 @@ Verify Django through the LoadBalancer URL, run its database tests, then make a 
 
 Use the dedicated kubeconfig and confirm the course account and context again. Back up any needed Jenkins data first. The database is disposable.
 
-1. Remove the Django Application before deleting its workloads, so automatic sync cannot recreate them. This chart has no Application deletion finalizer. Deleting it leaves the workloads for explicit cleanup.
-2. Destroy `platform` while the cluster is reachable. This removes both Helm releases and the StorageClass. Jenkins PVC deletion uses reclaim policy `Delete`. Confirm its EBS volume is gone.
-3. Delete the dedicated `django` namespace. Wait for its Service and cloud load balancer to be removed. Check namespace deletion, EBS volumes and load balancers before deleting EKS.
+1. Disable the course Jenkins job and confirm that no build is running. Remove the Django Application before deleting its workloads, so automatic sync cannot recreate them. This chart has no Application deletion finalizer.
+2. Delete the Django LoadBalancer Service and dedicated `django` namespace. Wait for the exact recorded cloud load balancer to disappear while EKS is still running.
+3. Destroy `platform` while the cluster is reachable. This removes all three Helm releases and the StorageClass. Jenkins PVC deletion uses reclaim policy `Delete`. Confirm the PVC and its exact EBS volume are gone before removing EBS CSI.
 4. After approval, remove only this lab's ECR images and confirm the repository is empty. The repository does not allow forced deletion. Do this before planning infrastructure destruction. Move infrastructure state back to local before destroying the S3 backend:
 
 ```bash
@@ -197,7 +200,7 @@ The state bucket has `force_destroy = true` for this disposable lab. It must con
 
 ## Submission
 
-After runtime verification and publication approval: submit the `lesson-8-9` branch link and `lesson-8-9_<ПІБ>.zip`. Include the source, separate GitOps content, README and safe evidence. Exclude `.git`, `.terraform`, state, saved plans, real variable files, kubeconfig, passwords and private logs. No LMS submission is part of this local task.
+The `lesson-8-9` branch and runtime evidence are ready for submission. Submit its link and `lesson-8-9_<ПІБ>.zip` only after LMS submission approval. Include the source, base GitOps content, README and safe evidence. Exclude `.git`, `.terraform`, state, saved plans, real variable files, kubeconfig, passwords and private logs. No LMS submission was made.
 
 ## Sources checked
 

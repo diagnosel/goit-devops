@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "date": "2026-12-13",
+  "region": "eu-north-1",
+  "start_utc": "2026-12-13T11:47:43.783225+00:00",
+  "cleanup_verified_utc": "2026-12-13T12:56:54.004622+00:00",
+  "elapsed_minutes": 69.17,
+  "budget_usd": 4,
+  "maximum_hours": 4,
+  "account_plan_before_and_after": "FREE / ACTIVE",
+  "paid_plan_change": false,
+  "infrastructure_managed_resources": 46,
+  "platform_managed_resources": 4,
+  "worker_nodes": 2,
+  "worker_type": "c7i-flex.large",
+  "eks_support": "STANDARD",
+  "jenkins_ebs": {
+    "type": "gp3",
+    "gib": 8,
+    "encrypted": true,
+    "deleted": true
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "jenkins_build": 2,
+      "result": "SUCCESS",
+      "trigger": "Started by an SCM change",
+      "duration_ms": 32156,
+      "source_commit": "d6c7aafefd3d41c5cc2191976b6e17fa3509f7ba",
+      "image_tag": "2-d6c7aafefd3d",
+      "image_digest": "sha256:29b558cbb236a24a346ba7c4c604391d8124740cc9091354a32a321d91cdd738",
+      "gitops_commit": "e4fab45e0bc3c87cd236b7977bdc9b6975ee4bed",
+      "argo_sync": "Synced",
+      "argo_health": "Healthy",
+      "migration_hook": "Succeeded",
+      "http_status": 200,
+      "http_body": {
+        "message": "Django is running on Kubernetes.",
+        "database": "course_db"
+      },
+      "postgresql_tests_passed": 2
+    },
+    {
+      "cycle": 2,
+      "jenkins_build": 3,
+      "result": "SUCCESS",
+      "trigger": "Started by an SCM change",
+      "duration_ms": 28085,
+      "source_commit": "0df2f80b5125e76a881d2544aaec4bba5c1f6d76",
+      "image_tag": "3-0df2f80b5125",
+      "image_digest": "sha256:755e90ae5e3082a545a53ffec0f8849fcecad0855aabcce1223786a0f0ece9d6",
+      "gitops_commit": "778d9d386ba3cdd467e6303dcfd385f7a4680d89",
+      "argo_sync": "Synced",
+      "argo_health": "Healthy",
+      "migration_hook": "Succeeded",
+      "http_status": 200,
+      "http_body": {
+        "message": "Django is running on Kubernetes. Release 2.",
+        "database": "course_db"
+      },
+      "postgresql_tests_passed": 2
+    }
+  ],
+  "cleanup": {
+    "passed": true,
+    "independent_checks": 47,
+    "managed_resources_remaining": 0,
+    "ecr_images_removed": 3
+  },
+  "traffic": {
+    "collected_at_utc": "2026-12-13T12:56:46.325923+00:00",
+    "nat_processed_gb": 3.211804117,
+    "nat_allowance_gb": 10,
+    "load_balancer_estimated_processed_gb": 5.4344e-05,
+    "load_balancer_metric_note": "Informational ALB migration estimate, not the final Classic Load Balancer bill."
+  },
+  "four_hour_cost_model_with_reserves_usd": 3.3724089,
+  "final_billing_amount": "Not yet settled. No final cost is claimed.",
+  "local_checks": {
+    "terraform_mock_tests": 14,
+    "python_tests": 26,
+    "strict_helm_lint_charts": 2
+  },
+  "temporary_gitops_token": "Revoked by its owner",
+  "lms_submitted": false
+}
