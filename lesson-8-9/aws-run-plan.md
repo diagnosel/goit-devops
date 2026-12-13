@@ -6,7 +6,7 @@ Goal: prove two complete Jenkins-to-Argo CD deployments, save safe evidence and 
 
 **Approved scope: credits only, USD 4 before tax, one run, at most 4 hours including cleanup. No Paid plan or card charges. Start cleanup by T+3 hours. Not started.** T0 is the first billable resource creation. Set the real start time and deadlines in UTC and Kyiv time (`Europe/Kiev`) immediately before the run.
 
-The user approved this run and both GitHub publications on 13 December 2026. The account plan and credits were then checked read-only in AWS Settings. CLI authentication and personal GitHub access remain prerequisites. No resource, alert, budget, IAM permission, repository or automation was created. No real Terraform plan, apply or destroy was run. The private course note tracks current authentication and execution status.
+The user approved this run and both GitHub publications on 13 December 2026. AWS CLI confirmed an active Free plan and available credits. The source branch and separate GitOps repository are published under `diagnosel`. A scoped Jenkins Git credential remains a prerequisite. Read-only Terraform plans were prepared. No AWS resource, alert, budget, IAM permission or automation was created. No Terraform apply or destroy was run. The private course note tracks current authentication and execution status.
 
 ## Current scope
 

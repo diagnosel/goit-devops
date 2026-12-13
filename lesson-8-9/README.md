@@ -2,7 +2,7 @@
 
 Local implementation for [the GoIT assignment](https://www.edu.goit.global/uk/learn/28179789/32217374/39470477/homework).
 
-Status: local checks only. No AWS resources, Jenkins job, ECR push, remote Git update or Argo CD deployment were run for this homework. Nothing was published or submitted.
+Status: source and the separate [GitOps chart](https://github.com/diagnosel/goit-devops-gitops) are published. Local checks passed. No AWS resources, Jenkins job, ECR push or Argo CD deployment were run for this homework. No LMS submission was made.
 
 The [AWS run and cleanup plan](aws-run-plan.md) uses a $4 budget before tax and a four-hour session including cleanup. The user approved a credits-only run and both GitHub publications on 13 December 2026. The AWS run has not started. CLI authentication and personal GitHub access are still required. The plan contains refreshed public prices, resource scope, two-deployment checks and cleanup proof.
 
