@@ -9,7 +9,7 @@ def home(request):
 
     return JsonResponse(
         {
-            "message": "Django is running on Kubernetes.",
+            "message": "Django is running on Kubernetes. Release 2.",
             "database": database_name,
         }
     )

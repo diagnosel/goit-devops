@@ -13,7 +13,7 @@ class HomePageTests(TestCase):
         self.assertJSONEqual(
             response.content,
             {
-                "message": "Django is running on Kubernetes.",
+                "message": "Django is running on Kubernetes. Release 2.",
                 "database": connection.settings_dict["NAME"],
             },
         )
