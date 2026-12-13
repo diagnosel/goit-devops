@@ -26,8 +26,8 @@ run "jenkins_uses_persistent_internal_controller_and_separate_agent" {
   }
   assert {
     condition = (
-      yamldecode(yamldecode(helm_release.jenkins.values[1]).controller.JCasC.configScripts.course_environment).jenkins.globalNodeProperties[0].envVars.env[0].value == var.ecr_repository_url &&
-      yamldecode(yamldecode(helm_release.jenkins.values[1]).controller.JCasC.configScripts.course_environment).jenkins.globalNodeProperties[0].envVars.env[1].value == var.gitops_repo_url
+      yamldecode(yamldecode(helm_release.jenkins.values[1]).controller.JCasC.configScripts["course-environment"]).jenkins.globalNodeProperties[0].envVars.env[0].value == var.ecr_repository_url &&
+      yamldecode(yamldecode(helm_release.jenkins.values[1]).controller.JCasC.configScripts["course-environment"]).jenkins.globalNodeProperties[0].envVars.env[1].value == var.gitops_repo_url
     )
     error_message = "SCM-triggered builds must receive the same registry and GitOps URL as Terraform."
   }

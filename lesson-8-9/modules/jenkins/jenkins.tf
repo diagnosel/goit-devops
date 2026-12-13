@@ -9,7 +9,7 @@ resource "helm_release" "jenkins" {
     controller = {
       JCasC = {
         configScripts = {
-          course_environment = yamlencode({
+          "course-environment" = yamlencode({
             jenkins = {
               globalNodeProperties = [{ envVars = { env = [
                 { key = "ECR_REPOSITORY", value = var.ecr_repository_url },
