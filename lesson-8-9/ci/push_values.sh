@@ -11,6 +11,6 @@ git -c user.name=diagnosel -c user.email=diagnosel@users.noreply.github.com \
     commit -m "Update Django image to $IMAGE_TAG"
 
 # Git calls this helper only when it needs the HTTPS username or password.
-export GIT_ASKPASS="sh $WORKSPACE/lesson-8-9/ci/git_askpass.sh"
+export GIT_ASKPASS="$WORKSPACE/lesson-8-9/ci/git_askpass.sh"
 export GIT_TERMINAL_PROMPT=0
 git push origin HEAD:main
