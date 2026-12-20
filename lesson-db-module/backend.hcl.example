@@ -1,0 +1,3 @@
+bucket         = "replace-with-your-lesson-db-module-state-bucket"
+region         = "eu-north-1"
+dynamodb_table = "lesson-db-module-locks"

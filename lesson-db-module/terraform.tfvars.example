@@ -1,0 +1,8 @@
+# Replace this example ID with your course AWS account ID.
+aws_account_id = "123456789012"
+name           = "lesson10-postgres"
+engine         = "postgres"
+engine_version = "16.16"
+
+# For a disposable lab with no data to keep.
+skip_final_snapshot = true

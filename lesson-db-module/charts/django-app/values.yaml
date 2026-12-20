@@ -1,0 +1,49 @@
+image:
+  # Example account only. Replace with terraform output ecr_repository_url.
+  repository: 000000000000.dkr.ecr.eu-north-1.amazonaws.com/lesson-8-9-django
+  tag: hw89
+  pullPolicy: IfNotPresent
+
+existingSecret: django-app-secrets
+replicaCount: 2
+
+service:
+  type: LoadBalancer
+  port: 80
+  annotations: {}
+
+config:
+  DJANGO_DEBUG: "0"
+  DJANGO_ALLOWED_HOSTS: ".elb.amazonaws.com,localhost,127.0.0.1"
+  POSTGRES_DB: course_db
+  POSTGRES_USER: course_user
+  POSTGRES_HOST: db
+  POSTGRES_PORT: "5432"
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+nodeSelector:
+  kubernetes.io/arch: amd64
+
+database:
+  enabled: true
+  image: postgres:17-alpine
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
