@@ -7,7 +7,7 @@ import unittest
 
 import yaml
 
-CHART = Path(__file__).resolve().parents[1] / "gitops-repo" / "charts" / "django-app"
+CHART = Path(__file__).resolve().parents[1] / "charts" / "django-app"
 ARGO_CHART = Path(__file__).resolve().parents[1] / "modules" / "argo_cd" / "charts"
 
 

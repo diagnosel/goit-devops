@@ -51,8 +51,8 @@ pipeline {
                 container('kaniko') {
                     sh '''
                         /kaniko/executor \
-                          --context "$WORKSPACE/final-project/app" \
-                          --dockerfile "$WORKSPACE/final-project/app/Dockerfile" \
+                          --context "$WORKSPACE/final-project/Django" \
+                          --dockerfile "$WORKSPACE/final-project/Django/Dockerfile" \
                           --destination "$ECR_REPOSITORY:$IMAGE_TAG" \
                           --cache=false
                     '''

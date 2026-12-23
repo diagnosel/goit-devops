@@ -20,7 +20,7 @@ def render(chart, *settings, success=True):
 
 class GitOpsTests(unittest.TestCase):
     def test_database_and_config_exist_before_migration_and_web(self):
-        _, docs = render(ROOT / "gitops-repo/charts/django-app")
+        _, docs = render(ROOT / "charts/django-app")
         job = next(d for d in docs if d["kind"] == "Job")
         self.assertEqual(job["metadata"]["annotations"], {
             "argocd.argoproj.io/hook": "Sync",
@@ -36,7 +36,7 @@ class GitOpsTests(unittest.TestCase):
         self.assertEqual(web["metadata"]["annotations"]["argocd.argoproj.io/sync-wave"], "0")
 
     def test_new_tag_reaches_web_and_migration(self):
-        _, docs = render(ROOT / "gitops-repo/charts/django-app", "image.tag=19-aabbccddeeff")
+        _, docs = render(ROOT / "charts/django-app", "image.tag=19-aabbccddeeff")
         images = [d["spec"]["template"]["spec"]["containers"][0]["image"] for d in docs
                   if d["kind"] == "Job" or (d["kind"] == "Deployment" and d["metadata"]["labels"].get("app.kubernetes.io/component") == "web")]
         self.assertEqual(len(images), 2)

@@ -58,8 +58,8 @@ class UpstreamValuesTests(unittest.TestCase):
         self.assertEqual(credential["id"], "gitops-writer")
         self.assertEqual(credential["username"], "${jenkins-gitops-writer-username}")
         self.assertEqual(credential["password"], "${jenkins-gitops-writer-token}")
-        self.assertIn("'gitops-writer'", (ROOT / "Jenkinsfile").read_text())
-        self.assertIn("scriptPath('final-project/Jenkinsfile')", pipeline["jobs"][0]["script"])
+        self.assertIn("'gitops-writer'", (ROOT / "Django" / "Jenkinsfile").read_text())
+        self.assertIn("scriptPath('final-project/Django/Jenkinsfile')", pipeline["jobs"][0]["script"])
         pod = next(d["spec"]["template"]["spec"] for d in docs if d["kind"] == "StatefulSet")
         projected = next(v for v in pod["volumes"] if v["name"] == "jenkins-secrets")["projected"]["sources"]
         self.assertEqual(

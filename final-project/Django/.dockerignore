@@ -1,0 +1,12 @@
+*
+!app/
+!app/**
+**/.git
+**/.env
+**/.env.*
+**/.venv
+**/__pycache__
+**/*.py[cod]
+**/*.log
+**/db.sqlite3
+**/.DS_Store
