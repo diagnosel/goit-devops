@@ -1,0 +1,2 @@
+aws_account_id      = "000000000000"
+state_bucket_suffix = "example01"

@@ -1,0 +1,67 @@
+fullnameOverride: jenkins
+controller:
+  serviceType: ClusterIP
+  numExecutors: 0
+  installLatestPlugins: true
+  installPlugins:
+    - kubernetes:4560.vc25b_83890c34
+    - workflow-aggregator:608.v67378e9d3db_1
+    - git:5.11.1
+    - configuration-as-code:2160.v83dd55ee0c65
+    - job-dsl:3759.v91c1108cc4dd
+  additionalExistingSecrets:
+    - name: jenkins-gitops-writer
+      keyName: username
+    - name: jenkins-gitops-writer
+      keyName: token
+  resources:
+    requests:
+      cpu: 250m
+      memory: 1Gi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+  JCasC:
+    defaultConfig: true
+    configScripts:
+      course-pipeline: |
+        credentials:
+          system:
+            domainCredentials:
+              - credentials:
+                  - usernamePassword:
+                      scope: GLOBAL
+                      id: gitops-writer
+                      description: GitOps repository writer
+                      username: "${jenkins-gitops-writer-username}"
+                      password: "${jenkins-gitops-writer-token}"
+        jobs:
+          - script: |
+              pipelineJob('course-final-django') {
+                definition {
+                  cpsScm {
+                    scm {
+                      git {
+                        remote { url('https://github.com/diagnosel/goit-devops.git') }
+                        branch('*/final-project')
+                      }
+                    }
+                    scriptPath('final-project/Jenkinsfile')
+                    lightweight(true)
+                  }
+                }
+              }
+agent:
+  enabled: true
+  useDefaultServiceAccount: false
+  serviceAccount: jenkins-agent
+  namespace: jenkins
+  containerCap: 1
+  showRawYaml: false
+serviceAccountAgent:
+  create: true
+  name: jenkins-agent
+persistence:
+  enabled: true
+  storageClass: course-gp3
+  size: 8Gi

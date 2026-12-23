@@ -1,0 +1,4 @@
+aws_account_id      = "000000000000"
+kubernetes_version  = "1.37"
+admin_principal_arn = "arn:aws:iam::000000000000:role/replace-with-your-course-role"
+admin_cidrs         = ["203.0.113.10/32"] # Documentation example, replace with your public IP.

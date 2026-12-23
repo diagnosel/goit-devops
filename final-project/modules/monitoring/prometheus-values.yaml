@@ -1,0 +1,17 @@
+server:
+  fullnameOverride: prometheus-server
+  service:
+    type: ClusterIP
+    servicePort: 80
+  persistentVolume:
+    enabled: false
+  retention: 1d
+alertmanager:
+  enabled: false
+prometheus-pushgateway:
+  enabled: false
+prometheus-node-exporter:
+  enabled: false
+kube-state-metrics:
+  enabled: true
+  prometheusScrape: true

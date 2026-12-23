@@ -1,0 +1,33 @@
+{{- $repo := required "Set repository.url to the separate GitOps repository." .Values.repository.url -}}
+{{- if not (regexMatch "^https://github[.]com/diagnosel/[A-Za-z0-9_.-]+[.]git$" $repo) -}}
+{{- fail "Use an HTTPS Git repository owned by diagnosel." -}}
+{{- end }}
+{{- if eq (lower $repo) "https://github.com/diagnosel/goit-devops.git" }}
+{{- fail "Use a separate repository for the GitOps chart." }}
+{{- end }}
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: course-django
+  namespace: {{ .Release.Namespace }}
+spec:
+  description: Django course lab only.
+  sourceRepos:
+    - {{ $repo | quote }}
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: {{ .Values.application.namespace }}
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: Service
+    - group: apps
+      kind: Deployment
+    - group: batch
+      kind: Job
+    - group: autoscaling
+      kind: HorizontalPodAutoscaler

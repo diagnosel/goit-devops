@@ -1,0 +1,2 @@
+bucket              = "diagnosel-final-project-state-000000000000-example01"
+allowed_account_ids = ["000000000000"]
