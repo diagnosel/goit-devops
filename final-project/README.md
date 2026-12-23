@@ -4,6 +4,23 @@ Terraform creates the AWS network, EKS cluster, ECR repository and private Postg
 
 [GoIT final project requirements](https://www.edu.goit.global/uk/learn/28179789/32217374/39938451/homework) · [Source branch](https://github.com/diagnosel/goit-devops/tree/final-project/final-project) · [GitOps repository](https://github.com/diagnosel/goit-devops-final-gitops)
 
+```mermaid
+flowchart LR
+  Dev[Push to final-project] --> Jenkins
+  Jenkins -->|image| ECR
+  Jenkins -->|new tag| GitOps[GitOps repository]
+  GitOps --> Argo[Argo CD]
+  subgraph EKS[EKS in private subnets]
+    Jenkins
+    Argo --> Django[Django + HPA]
+    Prometheus --> Grafana
+    Django -.metrics.-> Prometheus
+  end
+  ECR --> Django
+  Django -->|TLS| RDS[(RDS PostgreSQL)]
+  User[Browser] --> LB[Load balancer] --> Django
+```
+
 ## AWS run and cleanup
 
 The first run used the training account ending in `5248` in `eu-north-1` on 23 December 2026. It ran from 18:29:53 to 19:16:40 UTC, including cleanup. Total time was **46 minutes 47 seconds** against the five-hour limit.
@@ -18,9 +35,9 @@ The first run used the training account ending in `5248` in `eu-north-1` on 23 D
 | Cleanup | Terraform removed 6 platform, 45 infrastructure and 6 backend objects. All three states were empty after their destroy steps. Independent AWS checks found zero matches across 20 groups of run resources. The temporary GitOps token was revoked and its local file was removed. |
 | Credits | The account still showed an active Free plan and $158.96 in credits after cleanup. The budget was $6 in credits. The final billed cost was still pending. |
 
-The AWS results apply to the linked source revision. The submission ZIP uses the GoIT paths `Django/` and `charts/` and includes a local Compose setup. These changes were checked locally.
+The AWS results apply to the linked source revision. The submission ZIP uses the GoIT paths `Django/` and `charts/` and includes a local Compose setup. These changes were checked locally. The CPU panel in the dashboard was added after the run.
 
-[AWS run details](aws-run-result.md) · [Source revision](https://github.com/diagnosel/goit-devops/tree/e386ba2c64ab9b8203f093a3e383e6618815dae0/final-project) · [First GitOps update](https://github.com/diagnosel/goit-devops-final-gitops/commit/0b80e2846dbae396ffe8101b157e6d93466eac9b) · [Second GitOps update](https://github.com/diagnosel/goit-devops-final-gitops/commit/5789cbc22eabff2ff760d5a87798f1a6ae1905c9)
+[AWS run details](aws-run-result.md) · [Saved output](evidence/) · [Source revision](https://github.com/diagnosel/goit-devops/tree/e386ba2c64ab9b8203f093a3e383e6618815dae0/final-project) · [First GitOps update](https://github.com/diagnosel/goit-devops-final-gitops/commit/0b80e2846dbae396ffe8101b157e6d93466eac9b) · [Second GitOps update](https://github.com/diagnosel/goit-devops-final-gitops/commit/5789cbc22eabff2ff760d5a87798f1a6ae1905c9)
 
 ## GoIT requirements
 
@@ -28,9 +45,9 @@ The AWS results apply to the linked source revision. The submission ZIP uses the
 | --- | --- |
 | Architecture and structure (20 points) | Root Terraform files and reusable modules in `modules/`. `bootstrap/` creates S3 and DynamoDB before remote state is used. The root creates the AWS infrastructure. `platform/` installs tools after EKS is ready. The two remote roots use separate state keys. |
 | VPC, IAM and security groups (20 points) | `modules/vpc/`, `modules/eks/`, `modules/rds/` and `main.tf` define the network, IAM roles and access rules. RDS uses encrypted storage and private subnets. Its security group accepts PostgreSQL traffic from the EKS security group. |
-| Django and CI/CD in AWS (30 points) | `Django/Jenkinsfile`, `modules/jenkins/`, `modules/argo_cd/` and `charts/django-app/` define the Jenkins to ECR to GitOps to Argo CD flow. The live run published and deployed two image tags. |
+| Django and CI/CD in AWS (30 points) | `Django/Jenkinsfile`, `modules/jenkins/`, `modules/argo_cd/` and `charts/django-app/` define the Jenkins to ECR to GitOps to Argo CD flow. The live run published and deployed two image tags. Both came from the same source revision. |
 | Monitoring and autoscaling (20 points) | `modules/monitoring/` installs Prometheus and Grafana and provisions the scaling dashboard. The Django chart has an HPA. The AWS load test increased ready replicas from 2 to 4. |
-| Documentation (10 points) | This README, the [run plan](aws-run-plan.md) and the [run results](aws-run-result.md) cover setup, verification and cleanup. |
+| Documentation (10 points) | This README, the [deployment guide](DEPLOY.md), the [run plan](aws-run-plan.md) and the [run results](aws-run-result.md) cover setup, verification and cleanup. |
 
 ## Run Django locally
 
@@ -70,19 +87,9 @@ The checks cover Terraform formatting and validation, backend isolation, RDS set
 
 ## Deploy to AWS
 
-Follow the [AWS run plan](aws-run-plan.md) for backend setup, resource names, cost controls, deployment order and cleanup. Use the source branch and GitOps repository linked above. The GitOps chart path is `charts/django-app` on `main`. Jenkins reads `final-project/Django/Jenkinsfile` when the source branch contains the submission layout.
+Follow [DEPLOY.md](DEPLOY.md). It has the commands for the backend, infrastructure, Secrets, database user, platform, checks and cleanup. The [AWS run plan](aws-run-plan.md) has resource names and cost limits.
 
-Before the first Argo CD sync, set up a dedicated database user and create the `django-app-secrets` Secret in `django` with `POSTGRES_USER`, `POSTGRES_PASSWORD` and `DJANGO_SECRET_KEY`. Use the RDS master secret only for database setup. The platform receives the database host, port and name from the infrastructure output. RDS mode turns off the in-cluster database and uses `sslmode=require`.
-
-From the infrastructure root, pass database settings to the platform without copying database credentials.
-
-```sh
-terraform output -json django_helm_values |
-  python3 -c 'import json, sys; print(json.dumps({"django_helm_values": json.load(sys.stdin)}))' \
-  > platform/database.auto.tfvars.json
-```
-
-Before applying the platform, create `jenkins-gitops-writer` in `jenkins` with `username` and `token`, and `grafana-admin` in `monitoring` with `admin-user` and `admin-password`. The Jenkins token needs write access to the GitOps repository. Keep credentials outside Git and the submission ZIP.
+The GitOps chart path is `charts/django-app` on `main`. Django uses its own database user. The RDS master secret is only for database setup. RDS mode turns off the in-cluster database and uses `sslmode=require`. Keep credentials outside Git and the submission ZIP.
 
 | Tool | Platform port-forward output | Local address |
 | --- | --- | --- |

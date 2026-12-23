@@ -37,6 +37,26 @@
           "legendFormat": "{{horizontalpodautoscaler}} desired"
         }
       ]
+    },
+    {
+      "id": 3,
+      "title": "Django CPU, percent of request",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 16},
+      "datasource": {"type": "prometheus", "uid": "course-prometheus"},
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0}, "overrides": []},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * sum(rate(container_cpu_usage_seconds_total{namespace=\"django\", container=\"django\"}[5m])) / sum(kube_pod_container_resource_requests{namespace=\"django\", container=\"django\", resource=\"cpu\"})",
+          "legendFormat": "CPU used"
+        },
+        {
+          "refId": "B",
+          "expr": "kube_horizontalpodautoscaler_spec_target_metric{namespace=\"django\", metric_name=\"cpu\"}",
+          "legendFormat": "HPA target"
+        }
+      ]
     }
   ]
 }

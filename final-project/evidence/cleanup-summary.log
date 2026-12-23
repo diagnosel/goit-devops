@@ -1,0 +1,8 @@
+Cleanup started.
+application.argoproj.io "django" deleted from argocd namespace
+service "django-django-app" deleted from django namespace
+namespace "django" deleted
+Platform remote state empty.
+No resources found
+Infrastructure remote state empty.
+Backend bootstrap state empty.

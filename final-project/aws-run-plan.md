@@ -1,5 +1,7 @@
 # First AWS run
 
+This is the plan written before the run on 23 December 2026. See the [results](aws-run-result.md). To repeat the deployment, use [DEPLOY.md](DEPLOY.md).
+
 This plan covers one run of the DevOps final project in `eu-north-1` (Stockholm). The proposed budget is **USD 6.00 before tax, credits only, for up to 5 hours**. Allow 3 hours 30 minutes for setup and checks and reserve 1 hour 30 minutes for cleanup. Start cleanup earlier if the tests finish or a blocker stops the run. AWS account access, credit balance and authorization for the run still need confirmation.
 
 ## Resource names and state

@@ -1,0 +1,8 @@
+JCasC job and gitops-writer exist. Build accepted: 1 201
+Jenkins build 1: SUCCESS
+  repository: ACCOUNT.dkr.ecr.eu-north-1.amazonaws.com/final-project-django
+  tag: 1-e386ba2c64ab
+Argo CD Synced / Healthy. Migration hook succeeded.
+deployment "django-django-app" successfully rolled out
+PASS: Django read and write over TLS in RDS course_db.
+Prometheus served replica and HPA metrics. Grafana datasource is OK and dashboard exists.

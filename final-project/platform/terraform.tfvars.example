@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars. DEPLOY.md step 5 creates database.auto.tfvars.json with the database settings.
+kubeconfig_path    = "../kubeconfig" # Relative to platform/.
+kube_context       = "final-project" # The --alias value from DEPLOY.md step 3.
+ecr_repository_url = "000000000000.dkr.ecr.eu-north-1.amazonaws.com/final-project-django"
+gitops_repo_url    = "https://github.com/diagnosel/goit-devops-final-gitops.git"

@@ -119,6 +119,9 @@ class UpstreamValuesTests(unittest.TestCase):
         self.assertEqual(dashboard["uid"], "course-django-scaling")
         self.assertTrue(dashboard["panels"])
         self.assertTrue(all(panel["datasource"]["uid"] == datasource["uid"] for panel in dashboard["panels"]))
+        queries = " ".join(target["expr"] for panel in dashboard["panels"] for target in panel["targets"])
+        self.assertIn("container_cpu_usage_seconds_total", queries)
+        self.assertIn("kubernetes-nodes-cadvisor", [job["job_name"] for job in scrape["scrape_configs"]])
         pod = docs["Deployment", "grafana"]["spec"]["template"]["spec"]
         container = next(item for item in pod["containers"] if item["name"] == "grafana")
         self.assertIn(provider["options"]["path"] + "/" + dashboard_file,

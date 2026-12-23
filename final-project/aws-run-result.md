@@ -16,6 +16,17 @@ The run started at 18:29:53 UTC. Cleanup was confirmed at 19:16:40 UTC. Total ti
 
 [First GitOps revision](https://github.com/diagnosel/goit-devops-final-gitops/commit/0b80e2846dbae396ffe8101b157e6d93466eac9b) and [second GitOps revision](https://github.com/diagnosel/goit-devops-final-gitops/commit/5789cbc22eabff2ff760d5a87798f1a6ae1905c9).
 
+## Saved output
+
+These files were copied from the run. Long HTTP and Terraform logs are not included.
+
+- [First build check](evidence/runtime-first.log) and [second build check](evidence/runtime-second.log): Jenkins, Argo CD, RDS and monitoring checks. The second file also has the public HTTP check and the load summary.
+- [Load samples](evidence/load-evidence.json): HPA replicas and CPU during the load.
+- [Monitoring check](evidence/monitoring-live.json): Prometheus series, Grafana data source and dashboard.
+- [Cleanup steps](evidence/cleanup-summary.log) and [AWS resource counts after cleanup](evidence/cleanup-verification.log).
+
+Both builds were started by hand in Jenkins and used the same source revision. The run did not test a code change or the automatic SCM trigger. The saved output has no screenshots.
+
 ## Recovery during the run
 
 The AWS CLI login refresh failed after backend creation. Renewing the session and using the CLI as the Terraform credential process restored access. The first platform apply failed because the profile named in kubeconfig was missing from the private Terraform configuration. Adding the profile and reapplying in the same cluster resolved it.

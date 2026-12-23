@@ -1,0 +1,1 @@
+{"clusters": 0, "worker_auto_scaling_groups": 0, "rds": 0, "rds_snapshots": 0, "rds_retained_backups": 0, "ecr": 0, "lock_table": 0, "buckets": 0, "iam": 0, "vpc": 0, "eip": 0, "nat": 0, "interfaces": 0, "security_groups": 0, "instances": 0, "classic_load_balancers": 0, "v2_load_balancers": 0, "rds_secret": 0, "known_live_volumes": 0, "known_volume_snapshots": 0}
